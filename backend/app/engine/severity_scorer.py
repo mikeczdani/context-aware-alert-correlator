@@ -18,12 +18,15 @@ A SeverityScore képlete (a markdown leírása szerint):
 
   ahol:
     ErrorRate:    A csomópont HTTP hibaaránya (0.0–1.0)
-                  w1 = 0.5 – a legfontosabb tényező: ha sok kérés hibás, az kritikus
+                  w1 = 0.2 – a csomópont saját állapota: a hibás kérések aránya,
+                  de önmagában nem dönt a prioritásról
     PageRank(v):  A csomópont NetworkX PageRank értéke (0.0–1.0 normalizálva)
-                  w2 = 0.3 – minél több service függ ettől a csomóponttól,
-                  annál nagyobb a kiesés hatása a teljes rendszerre
+                  w2 = 0.5 – a legfontosabb tényező: minél több service függ
+                  ettől a csomóponttól, annál nagyobb a kiesés hatása a teljes
+                  rendszerre
     TrafficShare: A csomópont forgalmának aránya a teljes gráf forgalmához képest
-                  w3 = 0.2 – a nagy forgalmú csomópontok kiesése több felhasználót érint
+                  w3 = 0.3 – a nagy forgalmú csomópontok kiesése több felhasználót érint
+
 
   A súlyok összege: w1 + w2 + w3 = 1.0 (a score 0.0–1.0 tartományban marad)
 
@@ -47,9 +50,9 @@ from app.schemas.topology import KialiGraph
 # Súlyok – a markdown képlete alapján
 # ---------------------------------------------------------------------------
 
-W1_ERROR_RATE = 0.5     # HTTP hibaarány súlya
-W2_PAGE_RANK = 0.3      # PageRank (gráf-centralitás) súlya
-W3_TRAFFIC_SHARE = 0.2  # Forgalomrészesedés súlya
+W1_ERROR_RATE = 0.2     # HTTP hibaarány súlya
+W2_PAGE_RANK = 0.5      # PageRank (gráf-centralitás) súlya
+W3_TRAFFIC_SHARE = 0.3  # Forgalomrészesedés súlya
 
 
 # ---------------------------------------------------------------------------
