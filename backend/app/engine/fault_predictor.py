@@ -123,6 +123,29 @@ def seconds_to_threshold(
     return (threshold - current) / slope_per_second
 
 
+def first_crossing_seconds(
+    series: Sequence[float],
+    as_of: int,
+    interval_seconds: float,
+    threshold: float = ALERT_THRESHOLD,
+    horizon_seconds: float = HORIZON_SECONDS,
+) -> Optional[float]:
+    """
+    A TÉNYLEGES küszöbátlépés ideje az `as_of` indexű mintától számítva (másodperc),
+    ha az a horizonton belül történik; különben None.
+
+    Ez a kiértékelés és a replay "valóság" oldala: a teljes idősorból olvassa ki,
+    mi történt az `as_of` után. Az előrejelző maga sosem használja.
+    """
+    for idx in range(as_of + 1, len(series)):
+        elapsed = (idx - as_of) * interval_seconds
+        if elapsed > horizon_seconds:
+            break
+        if series[idx] >= threshold:
+            return elapsed
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Gráf
 # ---------------------------------------------------------------------------

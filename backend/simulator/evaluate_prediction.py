@@ -38,6 +38,7 @@ from app.engine.fault_predictor import (
     ALERT_THRESHOLD,
     HORIZON_SECONDS,
     MIN_SAMPLES,
+    first_crossing_seconds,
     graph_risk,
     predict_faults,
     seconds_to_threshold,
@@ -127,19 +128,6 @@ def _load(scenario_id: str):
     return graph, timeline["error_rate"], float(timeline["interval_seconds"])
 
 
-def _actual_fail_times(
-    series: List[float], as_of: int, interval: float
-) -> Optional[float]:
-    """Hány mp múlva lépi át a küszöböt a horizonton belül (None, ha nem)."""
-    for idx in range(as_of + 1, len(series)):
-        t = (idx - as_of) * interval
-        if t > HORIZON_SECONDS:
-            break
-        if series[idx] >= ALERT_THRESHOLD:
-            return t
-    return None
-
-
 def evaluate_scenario(scenario_id: str, tallies: Dict[str, Tally]) -> None:
     graph, full, interval = _load(scenario_id)
     n = len(next(iter(full.values())))
@@ -155,7 +143,7 @@ def evaluate_scenario(scenario_id: str, tallies: Dict[str, Tally]) -> None:
             s: t
             for s, series in full.items()
             if s not in failing
-            for t in [_actual_fail_times(series, as_of, interval)]
+            for t in [first_crossing_seconds(series, as_of, interval)]
             if t is not None
         }
 

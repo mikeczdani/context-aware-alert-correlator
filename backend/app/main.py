@@ -28,6 +28,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.dashboard_routes import router as dashboard_router
+from app.api.prediction_routes import router as prediction_router
 from app.api.stream_routes import router as stream_router
 from app.api.webhook_routes import router as webhook_router
 from app.storage.redis_client import close_redis, get_redis
@@ -141,6 +142,9 @@ app.include_router(stream_router)
 #            POST /simulate/{scenario_id}
 #            DELETE /incidents/reset
 app.include_router(dashboard_router)
+
+# Hibaelőrejelzés replay: GET /api/v1/predictions/{scenario_id}?step=N
+app.include_router(prediction_router)
 
 
 # ---------------------------------------------------------------------------

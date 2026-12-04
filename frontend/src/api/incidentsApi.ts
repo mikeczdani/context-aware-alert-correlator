@@ -6,7 +6,12 @@
  * a queryFn paraméterként.
  */
 
-import type { CorrelatedIncident, KialiGraph, SystemMetrics } from '../types/api'
+import type {
+  CorrelatedIncident,
+  KialiGraph,
+  PredictionFrame,
+  SystemMetrics,
+} from '../types/api'
 
 const BASE_URL = '/api/v1'
 
@@ -29,6 +34,12 @@ export async function fetchMetrics(): Promise<SystemMetrics> {
 export async function fetchTopology(): Promise<KialiGraph> {
   const res = await fetch(`${BASE_URL}/topology/current`)
   if (!res.ok) throw new Error('Failed to fetch topology')
+  return res.json()
+}
+
+export async function fetchPrediction(scenarioId: string, step: number): Promise<PredictionFrame> {
+  const res = await fetch(`${BASE_URL}/predictions/${scenarioId}?step=${step}`)
+  if (!res.ok) throw new Error('Failed to fetch prediction')
   return res.json()
 }
 

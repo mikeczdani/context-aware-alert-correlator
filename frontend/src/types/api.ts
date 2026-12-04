@@ -82,3 +82,33 @@ export interface KialiGraph {
   nodes: KialiNode[]
   edges: KialiEdge[]
 }
+
+// ---------------------------------------------------------------------------
+// Hibaelőrejelzés replay típusok – megegyeznek a backend schemas/prediction.py-jal
+// ---------------------------------------------------------------------------
+
+export type PredictionState = 'FAILING' | 'AT_RISK' | 'OK' | 'NO_DATA'
+
+export interface PredictionNode {
+  service: string
+  state: PredictionState
+  error_rate: number | null
+  risk: number
+  via: string | null
+  /** Előrejelzés: ennyi mp múlva éri el a küszöböt (null: nincs emelkedő trend). */
+  eta_seconds: number | null
+  /** Valóság: a teljes idősor szerint ennyi mp múlva lépi át (null: nem a horizonton belül). */
+  actual_in_seconds: number | null
+}
+
+export interface PredictionFrame {
+  scenario_id: string
+  step: number
+  steps: number
+  interval_seconds: number
+  time_seconds: number
+  threshold: number
+  horizon_seconds: number
+  nodes: PredictionNode[]
+  topology: KialiGraph
+}

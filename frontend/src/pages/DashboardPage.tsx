@@ -4,6 +4,7 @@ import SystemVitals from '../components/metrics/SystemVitals'
 import IncidentFeed from '../components/incidents/IncidentFeed'
 import AlertTimeline from '../components/metrics/AlertTimeline'
 import ServiceGraph from '../components/topology/ServiceGraph'
+import PredictionReplay from '../components/prediction/PredictionReplay'
 import styles from './DashboardPage.module.css'
 
 export default function DashboardPage() {
@@ -38,6 +39,11 @@ export default function DashboardPage() {
       </main>
 
       <AlertTimeline />
+
+      {/* Az oldal legalján: hibaelőrejelzés (replay) */}
+      <Panel title="Fault Prediction // Replay" badge="GRAPH + TREND" badgeColor="#ff7a00">
+        <PredictionReplay />
+      </Panel>
     </>
   )
 }

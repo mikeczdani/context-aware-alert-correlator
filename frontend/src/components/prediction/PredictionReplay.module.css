@@ -1,0 +1,132 @@
+.root {
+  --risk: #ff7a00;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- Vezérlők (egy sor) --- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-dimmed);
+}
+
+.select {
+  background: var(--bg-color);
+  color: var(--text-main);
+  border: 1px solid var(--card-border);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.btn {
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  background: var(--accent-neon);
+  border-color: var(--accent-neon);
+  color: var(--bg-color);
+}
+
+.slider {
+  flex: 1;
+  min-width: 160px;
+  accent-color: var(--accent-neon);
+}
+
+.btn:focus-visible,
+.select:focus-visible,
+.slider:focus-visible {
+  outline: 2px solid var(--accent-neon);
+  outline-offset: 2px;
+}
+
+.status {
+  white-space: nowrap;
+}
+
+.statusFailing { color: var(--danger); }
+.statusAtRisk  { color: var(--risk); }
+
+/* --- Gráf --- */
+.graphBox {
+  height: 300px;
+  background: #010302;
+  border: 1px solid var(--card-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.empty {
+  height: 120px;
+  background: #010302;
+  border: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dimmed);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* --- Csomópontok --- */
+.node {
+  background: var(--bg-color);
+  border: 2px solid var(--accent-neon);
+  padding: 8px 12px;
+  text-align: center;
+  width: 150px;
+  transition: all 0.3s;
+  font-family: var(--font-mono);
+  color: var(--accent-neon);
+}
+
+.node--failing {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.node--atRisk {
+  border-color: var(--risk);
+  border-style: dashed;
+  color: var(--risk);
+}
+
+.nodeName {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-main);
+}
+
+.node--failing .nodeName,
+.node--atRisk .nodeName {
+  color: inherit;
+}
+
+.nodeLine {
+  font-size: 0.65rem;
+  margin-top: 3px;
+  color: inherit;
+}
+
+.handle {
+  opacity: 0;
+  pointer-events: none;
+}
