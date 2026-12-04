@@ -137,6 +137,22 @@
       { "id": "edge-16", "source": "node-notification","target": "node-message-queue", "traffic_rate_rps": 30.0 }
     ]
   },
+  "timeline": {
+    "_comment": "Szintetikus hibaarány-idősor a valódi hibákban érintett szolgáltatásokra (10 mp-es mintavétel, 8 minta). Az utolsó érték megegyezik a kiali_graph http_error_rate értékével. Három független hiba indul különböző időpontokban. Az 'api-gateway' a csapda: minden hibás csoport felett áll, emelkedik, de a küszöb (5%) alatt telítődik. A 'cache' és a 'message-queue' egészséges. A zajforrások (auth, catalog, notification) szándékosan hiányoznak: nem valódi hibák.",
+    "interval_seconds": 10,
+    "error_rate": {
+      "db-main":       [0.02, 0.10, 0.20, 0.27, 0.31, 0.31, 0.31, 0.31],
+      "payment":       [0.01, 0.01, 0.03, 0.04, 0.12, 0.20, 0.24, 0.24],
+      "inventory":     [0.01, 0.01, 0.01, 0.03, 0.08, 0.13, 0.17, 0.17],
+      "order":         [0.01, 0.01, 0.01, 0.02, 0.04, 0.07, 0.11, 0.11],
+      "search-index":  [0.03, 0.12, 0.25, 0.33, 0.38, 0.38, 0.38, 0.38],
+      "search":        [0.01, 0.01, 0.02, 0.02, 0.05, 0.09, 0.14, 0.14],
+      "shipping":      [0.02, 0.20, 0.35, 0.44, 0.46, 0.46, 0.46, 0.46],
+      "api-gateway":   [0.00, 0.01, 0.01, 0.02, 0.03, 0.03, 0.04, 0.04],
+      "cache":         [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+      "message-queue": [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]
+    }
+  },
   "k8s_contexts": [
     { "service": "api-gateway",   "desired_replicas": 3, "ready_replicas": 3, "restarts_last_minute": 0, "is_scaling": false, "last_scale_event_age_seconds": 999.0 },
     {
